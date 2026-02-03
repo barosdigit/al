@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAROS DIGITAL | Là où vos idées prennent formes et couleurs</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-yellow: #FFD700;
+            --dark-bg: #0f0f0f;
+            --darker-bg: #050505;
+            --text-gray: #a0a0a0;
+            --premium-gradient: linear-gradient(135deg, #FFD700 0%, #b8860b 100%);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .font-luxury { font-family: 'Playfair Display', serif; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--dark-bg); }
+        ::-webkit-scrollbar-thumb { 
+            background: var(--primary-yellow); 
+            border-radius: 10px;
+            border: 2px solid var(--dark-bg);
+        }
+        ::-webkit-scrollbar-thumb:hover { background: #ffed4e; }
+
+        /* Premium Yellow Glow */
+        .yellow-glow {
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn-premium {
+            background: var(--premium-gradient);
+            color: black;
+            font-weight: 700;
+            padding: 14px 35px;
+            border-radius: 8px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            position: relative;
+            overflow: hidden;
+            border: none;
+        }
+
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-premium:hover::before {
+            left: 100%;
+        }
+
+        /* Nav Dropdown styles */
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) scaleY(1);
+            animation: dropdownFade 0.3s ease;
+        }
+
+        @keyframes dropdownFade {
+            from {
+                opacity: 0;
+                transform: translateY(-10px) scaleY(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scaleY(1);
+            }
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            background-color: #1a1a1a;
+            min-width: 240px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            z-index: 100;
+            border-top: 3px solid var(--primary-yellow);
+            transition: all 0.3s ease;
+            transform-origin: top;
+            border-radius: 0 0 10px 10px;
+            overflow: hidden;
+        }
+
+        /* Hero Animation */
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(50px) scale(0.95); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        .animate-fade { animation: fadeInUp 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+        /* Service Cards */
+        .service-card {
+            background: linear-gradient(145deg, #151515, #1a1a1a);
+            border: 1px solid #222;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transition: 0.8s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary-yellow);
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.15);
+        }
+
+        .service-card img {
+            transition: transform 0.7s ease;
+        }
+
+        .service-card:hover img {
+            transform: scale(1.15);
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .pack-card {
+            position: relative;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .pack-card.featured {
+            border: 2px solid var(--primary-yellow);
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.2);
+        }
+
+        /* Section visibility toggle */
+        .page-section { 
+            display: none; 
+            opacity: 0;
+            animation: pageFadeIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .page-section.active { 
+            display: block; 
+        }
+
+        /* Floating Social Icons */
+        .social-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000; /* Under Mobile Menu (2000), Over Header (50) */
+        }
+        .social-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: black;
+            font-size: 26px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        .whatsapp { 
+            background: #25D366;
+            animation: floatWhatsapp 3s ease-in-out infinite;
+        }
+        .facebook { 
+            background: #1877F2;
+            animation: floatFacebook 3s ease-in-out infinite 0.2s;
+        }
+        .instagram { 
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); 
+            color: white;
+            animation: floatInstagram 3s ease-in-out infinite 0.4s;
+        }
+        
+        @keyframes floatWhatsapp {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+        
+        @keyframes floatFacebook {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-10px) rotate(-5deg); }
+        }
+        
+        @keyframes floatInstagram {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.1); }
+        }
+        
+        .social-icon:hover { 
+            transform: scale(1.2) rotate(15deg); 
+            animation-play-state: paused;
+        }
+
+        /* Pack Detail Page */
+        .pack-detail-container {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .pack-header {
+            background: linear-gradient(90deg, var(--primary-yellow) 0%, #ffed4e 100%);
+            color: black;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pack-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 1.2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .benefit-item:hover {
+            background: rgba(255, 215, 0, 0.05);
+            transform: translateX(10px);
+        }
+
+        .benefit-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0; /* Start from top to cover header completely */
+            left: 0;
+            width: 100%;
+            height: 100vh; /* Full viewport height */
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 5rem 2rem 2rem 2rem; /* Top padding clears the header visually */
+            transform: translateX(100%); /* Slide from right instead of top for better mobile feel */
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 2000; /* CRITICAL FIX: Higher than social icons (1000) and header (50) */
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.8);
+            overflow-y: auto; /* Allow scrolling if content is long */
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-yellow);
+            color: black;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            z-index: 990;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Service Detail Page */
+        .service-detail-container {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .service-header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #222 100%);
+            padding: 4rem 2rem;
+            border-bottom: 3px solid var(--primary-yellow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .process-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .process-step:hover {
+            background: rgba(255, 215, 0, 0.05);
+            transform: translateX(10px);
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-yellow);
+            color: black;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Cursor Effect */
+        .cursor-effect {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(255, 215, 0, 0.3);
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: screen;
+            transition: transform 0.2s ease;
+            display: none; /* Hidden on touch devices */
+        }
+        @media (pointer: fine) {
+            .cursor-effect { display: block; }
+        }
+
+        .cursor-effect.active {
+            transform: scale(2);
+            background: rgba(255, 215, 0, 0.5);
+        }
+
+        /* Notification Toast */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: var(--primary-yellow);
+            color: black;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transform: translateX(400px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10000;
+            max-width: 300px;
+        }
+
+        .notification.active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cursor Effect -->
+    <div class="cursor-effect" id="cursorEffect"></div>
+
+    <!-- Notification Toast -->
+    <div class="notification" id="notification">
+        <div class="font-bold">Navigation réussie !</div>
+        <div class="text-sm">Vous avez changé de section</div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fa-solid fa-chevron-up"></i>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="fixed w-full z-50 bg-black/95 border-b border-white/10 px-6 py-4 backdrop-blur-md transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" onclick="showPageWithTransition('home')" class="text-2xl md:text-3xl font-bold yellow-glow flex items-center gap-2 hover:scale-105 transition-transform z-50 relative">
+                <span class="text-primary-yellow font-luxury">BAROS</span>DIGITAL
+            </a>
+
+            <nav class="hidden md:flex gap-6 lg:gap-10 items-center font-medium text-sm lg:text-base">
+                <a href="#" onclick="showPageWithTransition('home')" class="hover:text-primary-yellow transition-all relative group">
+                    Accueil
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-yellow transition-all group-hover:w-full"></span>
+                </a>
+                
+                <!-- Services Dropdown -->
+                <div class="dropdown relative py-2">
+                    <a href="#" class="hover:text-primary-yellow transition-all relative group flex items-center gap-2">
+                        Services <i class="fa-solid fa-chevron-down text-xs transition-transform group-hover:rotate-180"></i>
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-yellow transition-all group-hover:w-full"></span>
+                    </a>
+                    <div class="dropdown-menu mt-2 p-3 rounded-xl min-w-[260px]">
+                        <a href="#" onclick="showPageWithTransition('services')" class="block p-3 hover:bg-yellow-500 hover:text-black rounded-lg transition-all mb-1 hover:translate-x-2">
+                            <i class="fa-solid fa-gem mr-3"></i>Tous les services
+                        </a>
+                        <a href="#" onclick="showPageWithTransition('service-branding')" class="block p-3 hover:bg-yellow-500 hover:text-black rounded-lg transition-all mb-1 hover:translate-x-2">
+                            <i class="fa-solid fa-pen-nib mr-3"></i>Branding & Logo
+                        </a>
+                        <a href="#" onclick="showPageWithTransition('service-webdesign')" class="block p-3 hover:bg-yellow-500 hover:text-black rounded-lg transition-all mb-1 hover:translate-x-2">
+                            <i class="fa-solid fa-code mr-3"></i>Web Design & Développement
+                        </a>
+                        <a href="#" onclick="showPageWithTransition('service-video')" class="block p-3 hover:bg-yellow-500 hover:text-black rounded-lg transition-all mb-1 hover:translate-x-2">
+                            <i class="fa-solid fa-video mr-3"></i>Vidéo Publicitaire
+                        </a>
+                        <a href="#" onclick="showPageWithTransition('service-print')" class="block p-3 hover:bg-yellow-500 hover:text-black rounded-lg transition-all hover:translate-x-2">
+                            <i class="fa-solid fa-print mr-3"></i>Flyers & Affiches
+                        </a>
+                    </div>
+                </div>
+
+                <a href="#" onclick="showPageWithTransition('about')" class="hover:text-primary-yellow transition-all relative group">
+                    À Propos
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-yellow transition-all group-hover:w-full"></span>
+                </a>
+
+                <!-- Packs Dropdown -->
+                <div class="dropdown relative py-2">
+                    <a href="#" class="hover:text-primary-yellow transition-all relative group flex items-center gap-2">
+                        Packs <i class="fa-solid fa-chevron-down text-xs transition-transform group-hover:rotate-180"></i>
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-yellow transition-all group-hover:w-full"></span>
+                    </a>
+                    <div class="dropdown-menu mt-2 p-3 rounded-xl min-w-[260px]">
+                        <a href="#" onclick="showPageWithTransition('pack-startup')" class="block p-3 hover:bg-yellow-500 hover:text-black rounded-lg transition-all mb-1 hover:translate-x-2">
+                            <i class="fa-solid fa-rocket mr-3"></i>Pack Start-up
+                        </a>
+                        <a href="#" onclick="showPageWithTransition('pack-croissance')" class="block p-3 hover:bg-yellow-500 hover:text-black rounded-lg transition-all mb-1 hover:translate-x-2">
+                            <i class="fa-solid fa-chart-line mr-3"></i>Pack Croissance
+                        </a>
+                        <a href="#" onclick="showPageWithTransition('pack-premium')" class="block p-3 hover:bg-yellow-500 hover:text-black rounded-lg transition-all mb-1 hover:translate-x-2">
+                            <i class="fa-solid fa-crown mr-3"></i>Pack Premium Web
+                        </a>
+                        <a href="#" onclick="showPageWithTransition('pack-ecommerce')" class="block p-3 hover:bg-yellow-500 hover:text-black rounded-lg transition-all mb-1 hover:translate-x-2">
+                            <i class="fa-solid fa-store mr-3"></i>Pack E-commerce
+                        </a>
+                        <a href="#" onclick="showPageWithTransition('pack-elite')" class="block p-3 hover:bg-yellow-500 hover:text-black rounded-lg transition-all hover:translate-x-2">
+                            <i class="fa-solid fa-medal mr-3"></i>Pack Elite 360
+                        </a>
+                    </div>
+                </div>
+
+                <a href="#" onclick="showPageWithTransition('testimonials')" class="hover:text-primary-yellow transition-all relative group">
+                    Témoignages
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-yellow transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#" onclick="showPageWithTransition('quote')" class="btn-premium py-3 px-6 md:px-8 ml-2 md:ml-6 shadow-lg text-sm">
+                    <i class="fa-solid fa-file-contract mr-2"></i>Devis
+                </a>
+            </nav>
+
+            <button id="mobileMenuBtn" class="md:hidden text-2xl text-primary-yellow hover:scale-110 transition-transform z-50 relative p-2">
+                <i class="fa-solid fa-bars" id="mobileMenuIcon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu md:hidden">
+        <!-- NEW: Close Button inside menu -->
+        <button onclick="closeMobileMenu()" class="absolute top-6 right-6 text-white hover:text-primary-yellow transition-colors p-2 z-50">
+            <i class="fa-solid fa-times text-3xl"></i>
+        </button>
+
+        <div class="flex flex-col gap-2 mt-8">
+            <a href="#" onclick="showPageWithTransition('home'); closeMobileMenu()" class="hover:text-primary-yellow transition-all text-xl py-4 px-4 rounded-lg hover:bg-white/5 flex items-center">
+                <i class="fa-solid fa-home mr-4 text-primary-yellow"></i>Accueil
+            </a>
+            
+            <div class="py-2">
+                <div class="flex items-center justify-between mb-2 px-4 cursor-pointer" onclick="toggleMobileDropdown('services-dropdown')">
+                    <span class="text-xl font-medium flex items-center">
+                        <i class="fa-solid fa-gem mr-3 text-primary-yellow"></i>Services
+                    </span>
+                    <button class="text-primary-yellow hover:scale-125 transition-transform">
+                        <i class="fa-solid fa-chevron-down" id="services-chevron"></i>
+                    </button>
+                </div>
+                <div id="services-dropdown" class="pl-8 hidden space-y-1 border-l-2 border-white/10 ml-6">
+                    <a href="#" onclick="showPageWithTransition('services'); closeMobileMenu()" class="block py-3 px-4 rounded-lg hover:bg-white/5 hover:text-primary-yellow">Tous les services</a>
+                    <a href="#" onclick="showPageWithTransition('service-branding'); closeMobileMenu()" class="block py-3 px-4 rounded-lg hover:bg-white/5 hover:text-primary-yellow">Branding & Logo</a>
+                    <a href="#" onclick="showPageWithTransition('service-webdesign'); closeMobileMenu()" class="block py-3 px-4 rounded-lg hover:bg-white/5 hover:text-primary-yellow">Web Design</a>
+                    <a href="#" onclick="showPageWithTransition('service-video'); closeMobileMenu()" class="block py-3 px-4 rounded-lg hover:bg-white/5 hover:text-primary-yellow">Vidéo Publicitaire</a>
+                    <a href="#" onclick="showPageWithTransition('service-print'); closeMobileMenu()" class="block py-3 px-4 rounded-lg hover:bg-white/5 hover:text-primary-yellow">Flyers & Affiches</a>
+                </div>
+            </div>
+
+            <a href="#" onclick="showPageWithTransition('about'); closeMobileMenu()" class="hover:text-primary-yellow transition-all text-xl py-4 px-4 rounded-lg hover:bg-white/5 flex items-center">
+                <i class="fa-solid fa-info-circle mr-4 text-primary-yellow"></i>À Propos
+            </a>
+
+            <div class="py-2">
+                <div class="flex items-center justify-between mb-2 px-4 cursor-pointer" onclick="toggleMobileDropdown('packs-dropdown')">
+                    <span class="text-xl font-medium flex items-center">
+                        <i class="fa-solid fa-box mr-3 text-primary-yellow"></i>Packs
+                    </span>
+                    <button class="text-primary-yellow hover:scale-125 transition-transform">
+                        <i class="fa-solid fa-chevron-down" id="packs-chevron"></i>
+                    </button>
+                </div>
+                <div id="packs-dropdown" class="pl-8 hidden space-y-1 border-l-2 border-white/10 ml-6">
+                    <a href="#" onclick="showPageWithTransition('pack-startup'); closeMobileMenu()" class="block py-3 px-4 rounded-lg hover:bg-white/5 hover:text-primary-yellow">Pack Start-up</a>
+                    <a href="#" onclick="showPageWithTransition('pack-croissance'); closeMobileMenu()" class="block py-3 px-4 rounded-lg hover:bg-white/5 hover:text-primary-yellow">Pack Croissance</a>
+                    <a href="#" onclick="showPageWithTransition('pack-premium'); closeMobileMenu()" class="block py-3 px-4 rounded-lg hover:bg-white/5 hover:text-primary-yellow">Pack Premium Web</a>
+                    <a href="#" onclick="showPageWithTransition('pack-ecommerce'); closeMobileMenu()" class="block py-3 px-4 rounded-lg hover:bg-white/5 hover:text-primary-yellow">Pack E-commerce</a>
+                    <a href="#" onclick="showPageWithTransition('pack-elite'); closeMobileMenu()" class="block py-3 px-4 rounded-lg hover:bg-white/5 hover:text-primary-yellow">Pack Elite 360</a>
+                </div>
+            </div>
+
+            <a href="#" onclick="showPageWithTransition('testimonials'); closeMobileMenu()" class="hover:text-primary-yellow transition-all text-xl py-4 px-4 rounded-lg hover:bg-white/5 flex items-center">
+                <i class="fa-solid fa-comment-dots mr-4 text-primary-yellow"></i>Témoignages
+            </a>
+            
+            <a href="#" onclick="showPageWithTransition('quote'); closeMobileMenu()" class="btn-premium py-4 text-center mt-6">
+                <i class="fa-solid fa-file-contract mr-2"></i>Demander un Devis
+            </a>
+        </div>
+    </div>
+
+    <!-- Social Floating Buttons -->
+    <div class="social-float">
+        <a href="https://wa.me/0147255757" target="_blank" class="social-icon whatsapp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a href="https://www.facebook.com/baros.digital" target="_blank" class="social-icon facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://instagram.com/baros.digit" target="_blank" class="social-icon instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+    </div>
+
+    <!-- MAIN SECTIONS -->
+    <main class="pt-20" id="mainContent">
+
+        <!-- HOME PAGE -->
+        <section id="home" class="page-section active">
+            <!-- Hero -->
+            <div class="relative h-[90vh] flex items-center px-6 overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <div class="absolute inset-0 bg-gradient-to-r from-black via-black/90 to-transparent z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=2426" alt="Digital Agency" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/30 z-10"></div>
+                </div>
+                
+                <div class="max-w-4xl relative z-20 animate-fade">
+                    <h2 class="text-primary-yellow font-bold tracking-widest mb-4 animate-bounce text-sm md:text-base">TRANSFORMEZ VOTRE VISION</h2>
+                    <h1 class="text-4xl md:text-7xl font-bold font-luxury leading-tight mb-6">
+                        Là où vos idées prennent <span class="text-primary-yellow relative">
+                            formes et couleurs
+                            <span class="absolute -bottom-2 left-0 w-full h-1 bg-primary-yellow transform scale-x-0 animate-pulse"></span>
+                        </span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl">
+                        Chez BAROS DIGITAL, nous donnons vie à vos projets les plus ambitieux grâce à une expertise créative sans limites. Soyez audacieux, soyez unique, soyez BAROS.
+                    </p>
+                    <div class="flex flex-wrap gap-4 md:gap-6">
+                        <a href="#" onclick="showPageWithTransition('services')" class="btn-premium text-sm md:text-base">
+                            <i class="fa-solid fa-gem mr-2"></i>Découvrir nos Services
+                        </a>
+                        <a href="#" onclick="showPageWithTransition('packs')" class="border-2 border-white/30 hover:bg-white hover:text-black transition-all px-6 md:px-8 py-4 rounded-lg font-bold hover:scale-105 shadow-lg">
+                            <i class="fa-solid fa-box mr-2"></i>Voir nos Packs
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Motivating Stats -->
+            <div class="py-12 md:py-20 bg-darker-bg">
+                <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
+                    <div data-aos="fade-up" data-aos-delay="100">
+                        <div class="text-3xl md:text-4xl font-bold text-primary-yellow mb-2">500+</div>
+                        <p class="text-xs md:text-sm uppercase tracking-widest text-gray-500">Projets Livrés</p>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="200">
+                        <div class="text-3xl md:text-4xl font-bold text-primary-yellow mb-2">98%</div>
+                        <p class="text-xs md:text-sm uppercase tracking-widest text-gray-500">Clients Satisfaits</p>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="300">
+                        <div class="text-3xl md:text-4xl font-bold text-primary-yellow mb-2">10+</div>
+                        <p class="text-xs md:text-sm uppercase tracking-widest text-gray-500">Années d'Expérience</p>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="400">
+                        <div class="text-3xl md:text-4xl font-bold text-primary-yellow mb-2">24/7</div>
+                        <p class="text-xs md:text-sm uppercase tracking-widest text-gray-500">Support Premium</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES PAGE (Tous les services) -->
+        <section id="services" class="page-section py-20">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-12 md:mb-16">
+                    <h2 class="text-primary-yellow font-bold uppercase tracking-widest mb-2">Nos Expertises</h2>
+                    <h3 class="text-3xl md:text-5xl font-luxury">Tous nos services digitales <br> sur mesure</h3>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service 1 -->
+                    <div class="service-card group rounded-2xl" data-aos="fade-up" data-aos-delay="100">
+                        <div class="h-64 overflow-hidden rounded-t-2xl">
+                            <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&q=80&w=800" alt="Identity Branding" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="bg-primary-yellow/10 p-3 rounded-lg">
+                                    <i class="fa-solid fa-pen-nib text-2xl text-primary-yellow"></i>
+                                </div>
+                                <h4 class="text-xl md:text-2xl font-bold">Identité Visuelle</h4>
+                            </div>
+                            <p class="text-gray-400 mb-6">Logos, chartes graphiques et storytelling visuel pour marquer les esprits et incarner vos couleurs.</p>
+                            <a href="#" onclick="showPageWithTransition('service-branding')" class="text-primary-yellow font-bold flex items-center gap-2 hover:gap-4 transition-all">
+                                Voir détails <i class="fa-solid fa-arrow-right animate-pulse"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="service-card group rounded-2xl" data-aos="fade-up" data-aos-delay="200">
+                        <div class="h-64 overflow-hidden rounded-t-2xl">
+                            <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&q=80&w=800" alt="Web Development" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="bg-primary-yellow/10 p-3 rounded-lg">
+                                    <i class="fa-solid fa-code text-2xl text-primary-yellow"></i>
+                                </div>
+                                <h4 class="text-xl md:text-2xl font-bold">Création de Site Web</h4>
+                            </div>
+                            <p class="text-gray-400 mb-6">Des interfaces modernes et fluides pour offrir à vos idées une forme interactive et performante.</p>
+                            <a href="#" onclick="showPageWithTransition('service-webdesign')" class="text-primary-yellow font-bold flex items-center gap-2 hover:gap-4 transition-all">
+                                Voir détails <i class="fa-solid fa-arrow-right animate-pulse"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="service-card group rounded-2xl" data-aos="fade-up" data-aos-delay="300">
+                        <div class="h-64 overflow-hidden rounded-t-2xl">
+                            <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=800" alt="Video Ads" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="bg-primary-yellow/10 p-3 rounded-lg">
+                                    <i class="fa-solid fa-video text-2xl text-primary-yellow"></i>
+                                </div>
+                                <h4 class="text-xl md:text-2xl font-bold">Vidéos Publicitaires</h4>
+                            </div>
+                            <p class="text-gray-400 mb-6">Mise en mouvement de vos concepts par le montage et le motion design pour une visibilité optimale.</p>
+                            <a href="#" onclick="showPageWithTransition('service-video')" class="text-primary-yellow font-bold flex items-center gap-2 hover:gap-4 transition-all">
+                                Voir détails <i class="fa-solid fa-arrow-right animate-pulse"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="service-card group rounded-2xl" data-aos="fade-up" data-aos-delay="100">
+                        <div class="h-64 overflow-hidden rounded-t-2xl">
+                            <img src="https://images.unsplash.com/photo-1502139214982-d0ad755818d8?auto=format&fit=crop&q=80&w=800" alt="Print Design" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="bg-primary-yellow/10 p-3 rounded-lg">
+                                    <i class="fa-solid fa-print text-2xl text-primary-yellow"></i>
+                                </div>
+                                <h4 class="text-xl md:text-2xl font-bold">Flyers & Affiches</h4>
+                            </div>
+                            <p class="text-gray-400 mb-6">Design print percutant pour une communication visuelle qui marque les esprits.</p>
+                            <a href="#" onclick="showPageWithTransition('service-print')" class="text-primary-yellow font-bold flex items-center gap-2 hover:gap-4 transition-all">
+                                Voir détails <i class="fa-solid fa-arrow-right animate-pulse"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 5 -->
+                    <div class="service-card group rounded-2xl" data-aos="fade-up" data-aos-delay="200">
+                        <div class="h-64 overflow-hidden rounded-t-2xl">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800" alt="Social Media" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="bg-primary-yellow/10 p-3 rounded-lg">
+                                    <i class="fa-solid fa-hashtag text-2xl text-primary-yellow"></i>
+                                </div>
+                                <h4 class="text-xl md:text-2xl font-bold">Social Media Marketing</h4>
+                            </div>
+                            <p class="text-gray-400 mb-6">Stratégie et création de contenu pour renforcer votre présence sur les réseaux sociaux.</p>
+                            <a href="#" onclick="showPageWithTransition('quote')" class="text-primary-yellow font-bold flex items-center gap-2 hover:gap-4 transition-all">
+                                Demander un devis <i class="fa-solid fa-arrow-right animate-pulse"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Service 6 -->
+                    <div class="service-card group rounded-2xl" data-aos="fade-up" data-aos-delay="300">
+                        <div class="h-64 overflow-hidden rounded-t-2xl">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800" alt="SEO" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="bg-primary-yellow/10 p-3 rounded-lg">
+                                    <i class="fa-solid fa-chart-line text-2xl text-primary-yellow"></i>
+                                </div>
+                                <h4 class="text-xl md:text-2xl font-bold">SEO & Référencement</h4>
+                            </div>
+                            <p class="text-gray-400 mb-6">Optimisation pour les moteurs de recherche pour améliorer votre visibilité en ligne.</p>
+                            <a href="#" onclick="showPageWithTransition('quote')" class="text-primary-yellow font-bold flex items-center gap-2 hover:gap-4 transition-all">
+                                Demander un devis <i class="fa-solid fa-arrow-right animate-pulse"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICE PAGES SPÉCIFIQUES -->
+        <!-- Service Branding -->
+        <section id="service-branding" class="page-section py-20">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="service-detail-container">
+                    <div class="service-header text-center">
+                        <h2 class="text-3xl md:text-5xl font-luxury mb-4">Branding & Identité Visuelle</h2>
+                        <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
+                            Créez une identité de marque forte et mémorable qui reflète l'essence de votre entreprise.
+                        </p>
+                    </div>
+                    
+                    <div class="p-6 md:p-12">
+                        <div class="grid md:grid-cols-2 gap-8 md:gap-12 mb-12">
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-6 text-primary-yellow">Notre Processus</h3>
+                                <div class="space-y-4">
+                                    <div class="process-step">
+                                        <div class="step-number">1</div>
+                                        <div>
+                                            <h4 class="font-bold mb-1">Audit & Stratégie</h4>
+                                            <p class="text-sm text-gray-400">Analyse approfondie de votre marché et définition de la stratégie de marque.</p>
+                                        </div>
+                                    </div>
+                                    <div class="process-step">
+                                        <div class="step-number">2</div>
+                                        <div>
+                                            <h4 class="font-bold mb-1">Conception Créative</h4>
+                                            <p class="text-sm text-gray-400">Développement de concepts visuels uniques et adaptés à votre identité.</p>
+                                        </div>
+                                    </div>
+                                    <div class="process-step">
+                                        <div class="step-number">3</div>
+                                        <div>
+                                            <h4 class="font-bold mb-1">Charte Graphique</h4>
+                                            <p class="text-sm text-gray-400">Création d'un système visuel complet et cohérent pour toutes vos communications.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-6 text-primary-yellow">Ce que nous offrons</h3>
+                                <div class="space-y-4">
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-palette text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Logo Design</h4>
+                                            <p class="text-sm text-gray-400">Plusieurs concepts, révisions illimitées</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-brush text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Charte Graphique</h4>
+                                            <p class="text-sm text-gray-400">Couleurs, typographies, éléments graphiques</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-file-alt text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Guidelines de Marque</h4>
+                                            <p class="text-sm text-gray-400">Guide complet d'utilisation de l'identité visuelle</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-object-group text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Support Multiformat</h4>
+                                            <p class="text-sm text-gray-400">Fichiers pour print, web, social media</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <a href="#" onclick="showPageWithTransition('quote')" class="btn-premium px-8 py-4 text-lg mr-4">Demander un devis</a>
+                            <a href="#" onclick="showPageWithTransition('services')" class="border-2 border-white/30 hover:bg-white/10 transition-all px-8 py-4 rounded-lg font-bold">Voir tous les services</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Web Design -->
+        <section id="service-webdesign" class="page-section py-20 bg-darker-bg">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="service-detail-container">
+                    <div class="service-header text-center">
+                        <h2 class="text-3xl md:text-5xl font-luxury mb-4">Web Design & Développement</h2>
+                        <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
+                            Des sites web performants, esthétiques et optimisés pour offrir la meilleure expérience utilisateur.
+                        </p>
+                    </div>
+                    
+                    <div class="p-6 md:p-12">
+                        <div class="grid md:grid-cols-2 gap-8 md:gap-12 mb-12">
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-6 text-primary-yellow">Nos Technologies</h3>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="glass p-6 rounded-xl text-center">
+                                        <i class="fa-brands fa-html5 text-4xl text-primary-yellow mb-3"></i>
+                                        <h4 class="font-bold">HTML5/CSS3</h4>
+                                    </div>
+                                    <div class="glass p-6 rounded-xl text-center">
+                                        <i class="fa-brands fa-js text-4xl text-primary-yellow mb-3"></i>
+                                        <h4 class="font-bold">JavaScript</h4>
+                                    </div>
+                                    <div class="glass p-6 rounded-xl text-center">
+                                        <i class="fa-brands fa-react text-4xl text-primary-yellow mb-3"></i>
+                                        <h4 class="font-bold">React/Vue.js</h4>
+                                    </div>
+                                    <div class="glass p-6 rounded-xl text-center">
+                                        <i class="fa-brands fa-wordpress text-4xl text-primary-yellow mb-3"></i>
+                                        <h4 class="font-bold">WordPress</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-6 text-primary-yellow">Caractéristiques</h3>
+                                <div class="space-y-4">
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-mobile-alt text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Responsive Design</h4>
+                                            <p class="text-sm text-gray-400">Adaptation parfaite à tous les appareils</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-bolt text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Performance Optimale</h4>
+                                            <p class="text-sm text-gray-400">Chargement rapide et optimisation SEO</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-shield-alt text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Sécurité Avancée</h4>
+                                            <p class="text-sm text-gray-400">Protection des données et maintenance</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-sync text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Maintenance</h4>
+                                            <p class="text-sm text-gray-400">Support technique et mises à jour régulières</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <a href="#" onclick="showPageWithTransition('quote')" class="btn-premium px-8 py-4 text-lg mr-4">Demander un devis</a>
+                            <a href="#" onclick="showPageWithTransition('services')" class="border-2 border-white/30 hover:bg-white/10 transition-all px-8 py-4 rounded-lg font-bold">Voir tous les services</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Vidéo -->
+        <section id="service-video" class="page-section py-20">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="service-detail-container">
+                    <div class="service-header text-center">
+                        <h2 class="text-3xl md:text-5xl font-luxury mb-4">Vidéo Publicitaire</h2>
+                        <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
+                            Production de vidéos percutantes qui captent l'attention et augmentent l'engagement.
+                        </p>
+                    </div>
+                    
+                    <div class="p-6 md:p-12">
+                        <div class="mb-12">
+                            <div class="grid md:grid-cols-3 gap-8">
+                                <div class="glass p-8 rounded-2xl text-center">
+                                    <i class="fa-solid fa-clapperboard text-4xl text-primary-yellow mb-4"></i>
+                                    <h4 class="font-bold text-xl mb-3">Pré-production</h4>
+                                    <p class="text-gray-400">Scénario, storyboard, planning</p>
+                                </div>
+                                <div class="glass p-8 rounded-2xl text-center">
+                                    <i class="fa-solid fa-video text-4xl text-primary-yellow mb-4"></i>
+                                    <h4 class="font-bold text-xl mb-3">Production</h4>
+                                    <p class="text-gray-400">Tournage, animation, motion design</p>
+                                </div>
+                                <div class="glass p-8 rounded-2xl text-center">
+                                    <i class="fa-solid fa-film text-4xl text-primary-yellow mb-4"></i>
+                                    <h4 class="font-bold text-xl mb-3">Post-production</h4>
+                                    <p class="text-gray-400">Montage, effets spéciaux, sound design</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <a href="#" onclick="showPageWithTransition('quote')" class="btn-premium px-8 py-4 text-lg mr-4">Demander un devis</a>
+                            <a href="#" onclick="showPageWithTransition('services')" class="border-2 border-white/30 hover:bg-white/10 transition-all px-8 py-4 rounded-lg font-bold">Voir tous les services</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Print -->
+        <section id="service-print" class="page-section py-20 bg-darker-bg">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="service-detail-container">
+                    <div class="service-header text-center">
+                        <h2 class="text-3xl md:text-5xl font-luxury mb-4">Flyers & Affiches</h2>
+                        <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
+                            Design print percutant pour une communication visuelle qui marque les esprits.
+                        </p>
+                    </div>
+                    
+                    <div class="p-6 md:p-12">
+                        <div class="grid md:grid-cols-2 gap-8 md:gap-12 mb-12">
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-6 text-primary-yellow">Nos Solutions Print</h3>
+                                <div class="space-y-4">
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-newspaper text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Flyers & Brochures</h4>
+                                            <p class="text-sm text-gray-400">Design professionnel pour tous vos supports print</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-image text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Affiches Événementielles</h4>
+                                            <p class="text-sm text-gray-400">Grand format pour maximum d'impact</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-address-card text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Cartes de Visite</h4>
+                                            <p class="text-sm text-gray-400">Design premium pour vos échanges professionnels</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-book-open text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Dépliants & Catalogues</h4>
+                                            <p class="text-sm text-gray-400">Présentation complète de vos produits/services</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-6 text-primary-yellow">Avantages</h3>
+                                <ul class="space-y-4">
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-check text-primary-yellow mt-1"></i>
+                                        <span>Design sur mesure adapté à votre identité</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-check text-primary-yellow mt-1"></i>
+                                        <span>Optimisation pour impression numérique ou offset</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-check text-primary-yellow mt-1"></i>
+                                        <span>Fichiers print-ready (CMYK, résolution haute)</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-check text-primary-yellow mt-1"></i>
+                                        <span>Conseil en choix de papier et finitions</span>
+                                    </li>
+                                </ul>
+                                
+                                <div class="mt-8 p-6 bg-black/30 rounded-xl">
+                                    <h4 class="font-bold mb-2">Délais de Livraison</h4>
+                                    <p class="text-sm text-gray-400">Standard : 3-5 jours ouvrés | Express : 24-48h (supplément applicable)</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <a href="#" onclick="showPageWithTransition('quote')" class="btn-premium px-8 py-4 text-lg mr-4">Demander un devis</a>
+                            <a href="#" onclick="showPageWithTransition('services')" class="border-2 border-white/30 hover:bg-white/10 transition-all px-8 py-4 rounded-lg font-bold">Voir tous les services</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT PAGE -->
+        <section id="about" class="page-section py-20">
+            <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-8 md:gap-16 items-center">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800" alt="Team Work" class="rounded-2xl relative z-10 w-full h-auto">
+                    <div class="absolute -bottom-6 -right-6 w-32 md:w-48 h-32 md:h-48 bg-primary-yellow rounded-2xl z-0"></div>
+                </div>
+                <div>
+                    <h2 class="text-primary-yellow font-bold uppercase tracking-widest mb-2 text-sm md:text-base">L'Esprit BAROS</h2>
+                    <h3 class="text-3xl md:text-4xl font-luxury mb-6">Expertise, Créativité et Couleurs</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed text-sm md:text-base">
+                        BAROS DIGITAL est née de la passion de transformer l'abstrait en concret. Notre nom est synonyme de solidité et d'innovation dans le paysage numérique. Nous croyons que chaque pixel doit avoir un but et chaque couleur une émotion.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-primary-yellow/10 p-3 rounded-lg"><i class="fa-solid fa-lightbulb text-primary-yellow"></i></div>
+                            <div>
+                                <h5 class="font-bold">Formes Innovantes</h5>
+                                <p class="text-sm text-gray-500">Nous sculptons des interfaces ergonomiques qui anticipent les besoins des utilisateurs.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-primary-yellow/10 p-3 rounded-lg"><i class="fa-solid fa-palette text-primary-yellow"></i></div>
+                            <div>
+                                <h5 class="font-bold">Couleurs Vibrantes</h5>
+                                <p class="text-sm text-gray-500">Une psychologie des couleurs maîtrisée pour renforcer l'impact de votre message.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PACKS PAGE -->
+        <section id="packs" class="page-section py-20 bg-darker-bg">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-12 md:mb-16">
+                    <h2 class="text-primary-yellow font-bold uppercase tracking-widest mb-2">Nos Offres</h2>
+                    <h3 class="text-3xl md:text-5xl font-luxury">Des packs pensés pour <br> concrétiser vos idées</h3>
+                </div>
+
+                <div class="grid lg:grid-cols-5 gap-4">
+                    <!-- Pack 1 -->
+                    <div class="pack-card glass p-4 md:p-6 rounded-xl flex flex-col h-full">
+                        <h4 class="text-lg md:text-xl font-bold mb-4">Start-up</h4>
+                        <div class="text-2xl md:text-3xl font-bold text-primary-yellow mb-6">25.000 FCFA</div>
+                        <ul class="text-xs md:text-sm space-y-3 flex-grow mb-8">
+                            <li><i class="fa-solid fa-check text-primary-yellow mr-2"></i>Logo Professionnel (3 concepts)</li>
+                            <li><i class="fa-solid fa-check text-primary-yellow mr-2"></i>Carte de Visite Design</li>
+                            <li><i class="fa-solid fa-check text-primary-yellow mr-2"></i>Couvertures Réseaux</li>
+                            <li><i class="fa-solid fa-check text-primary-yellow mr-2"></i>Papeterie Basique</li>
+                        </ul>
+                        <a href="#" onclick="showPageWithTransition('pack-startup')" class="w-full text-center border border-primary-yellow py-2 rounded hover:bg-primary-yellow hover:text-black transition text-sm">Découvrir</a>
+                    </div>
+
+                    <!-- Pack 2 -->
+                    <div class="pack-card glass p-4 md:p-6 rounded-xl flex flex-col h-full">
+                        <h4 class="text-lg md:text-xl font-bold mb-4">Croissance</h4>
+                        <div class="text-2xl md:text-3xl font-bold text-primary-yellow mb-6">45.000 FCFA</div>
+                        <ul class="text-xs md:text-sm space-y-3 flex-grow mb-8">
+                            <li><i class="fa-solid fa-check text-primary-yellow mr-2"></i>Identité Complète</li>
+                            <li><i class="fa-solid fa-check text-primary-yellow mr-2"></i>Site Landing Page</li>
+                            <li><i class="fa-solid fa-check text-primary-yellow mr-2"></i>3 Flyers Digitaux</li>
+                            <li><i class="fa-solid fa-check text-primary-yellow mr-2"></i>Guide de Marque</li>
+                        </ul>
+                        <a href="#" onclick="showPageWithTransition('pack-croissance')" class="w-full text-center border border-primary-yellow py-2 rounded hover:bg-primary-yellow hover:text-black transition text-sm">Découvrir</a>
+                    </div>
+
+                    <!-- Pack 3 (Featured) -->
+                    <div class="pack-card featured glass p-4 md:p-6 rounded-xl flex flex-col h-full bg-white/5 shadow-2xl">
+                        <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary-yellow text-black text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">Populaire</span>
+                        <h4 class="text-lg md:text-xl font-bold mb-4">Premium Web</h4>
+                        <div class="text-2xl md:text-3xl font-bold text-primary-yellow mb-6">75.000 FCFA</div>
+                        <ul class="text-xs md:text-sm space-y-3 flex-grow mb-8">
+                            <li><i class="fa-solid fa-check text-primary-yellow mr-2"></i>Site Multi-pages</li>
+                            <li><i class="fa-solid fa-check text-primary-yellow mr-2"></i>Optimisation SEO</li>
+                            <li><i class="fa-solid fa-check text-primary-yellow mr-2"></i>Intégration Paiement</li>
+                            <li><i class="fa-solid fa-check text-primary-yellow mr-2"></i>Hébergement 1 an</li>
+                        </ul>
+                        <a href="#" onclick="showPageWithTransition('pack-premium')" class="w-full text-center bg-primary-yellow text-black py-2 rounded font-bold hover:brightness-110 transition text-sm">Découvrir</a>
+                    </div>
+
+                    <!-- Pack 4 -->
+                    <div class="pack-card glass p-4 md:p-6 rounded-xl flex flex-col h-full">
+                        <h4 class="text-lg md:text-xl font-bold mb-4">E-commerce</h4>
+                        <div class="text-2xl md:text-3xl font-bold text-primary-yellow mb-6">95.000 FCFA</div>
+                        <ul class="text-xs md:text-sm space-y-3 flex-grow mb-8">
+                            <li><i class="fa-solid fa-check text-primary-yellow mr-2"></i>Boutique Shopify/Woo</li>
+                            <li><i class="fa-solid fa-check text-primary-yellow mr-2"></i>Gestion de Stocks</li>
+                            <li><i class="fa-solid fa-check text-primary-yellow mr-2"></i>Vidéo Promo Produit</li>
+                            <li><i class="fa-solid fa-check text-primary-yellow mr-2"></i>Automation Email</li>
+                        </ul>
+                        <a href="#" onclick="showPageWithTransition('pack-ecommerce')" class="w-full text-center border border-primary-yellow py-2 rounded hover:bg-primary-yellow hover:text-black transition text-sm">Découvrir</a>
+                    </div>
+
+                    <!-- Pack 5 -->
+                    <div class="pack-card glass p-4 md:p-6 rounded-xl flex flex-col h-full">
+                        <h4 class="text-lg md:text-xl font-bold mb-4">Elite 360</h4>
+                        <div class="text-2xl md:text-3xl font-bold text-primary-yellow mb-6">150.000 FCFA</div>
+                        <ul class="text-xs md:text-sm space-y-3 flex-grow mb-8">
+                            <li><i class="fa-solid fa-check text-primary-yellow mr-2"></i>Branding Complet Luxe</li>
+                            <li><i class="fa-solid fa-check text-primary-yellow mr-2"></i>Site Web Haute Performance</li>
+                            <li><i class="fa-solid fa-check text-primary-yellow mr-2"></i>Pack Vidéos Ads (3)</li>
+                            <li><i class="fa-solid fa-check text-primary-yellow mr-2"></i>Stratégie Pub 1 Mois</li>
+                        </ul>
+                        <a href="#" onclick="showPageWithTransition('pack-elite')" class="w-full text-center border border-primary-yellow py-2 rounded hover:bg-primary-yellow hover:text-black transition text-sm">Découvrir</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PACK DETAIL PAGES -->
+        <!-- Pack Startup -->
+        <section id="pack-startup" class="page-section py-20">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="pack-detail-container">
+                    <div class="pack-header text-center">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-2">Pack Start-up</h2>
+                        <div class="text-4xl md:text-5xl font-bold mb-4">25.000 FCFA</div>
+                        <p class="text-base md:text-lg opacity-90">Parfait pour les nouvelles entreprises qui veulent marquer leur territoire</p>
+                    </div>
+                    
+                    <div class="p-6 md:p-12">
+                        <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-6 text-primary-yellow">Ce pack comprend :</h3>
+                                <div class="space-y-4">
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-palette text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Logo Professionnel</h4>
+                                            <p class="text-sm text-gray-400">3 concepts différents + 3 révisions</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-address-card text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Carte de Visite Design</h4>
+                                            <p class="text-sm text-gray-400">Format standard avec QR code</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-image text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Couvertures Réseaux Sociaux</h4>
+                                            <p class="text-sm text-gray-400">Facebook, Instagram, LinkedIn</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-file-alt text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Papeterie Basique</h4>
+                                            <p class="text-sm text-gray-400">En-tête de lettre + template email</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-6 text-primary-yellow">Avantages supplémentaires :</h3>
+                                <ul class="space-y-4">
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-clock text-primary-yellow mt-1"></i>
+                                        <span>Délai de livraison : 7-10 jours ouvrés</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-headset text-primary-yellow mt-1"></i>
+                                        <span>Support dédié pendant le projet</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-download text-primary-yellow mt-1"></i>
+                                        <span>Fichiers sources fournis</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-book text-primary-yellow mt-1"></i>
+                                        <span>Guide d'utilisation des visuels</span>
+                                    </li>
+                                </ul>
+                                
+                                <div class="mt-8 p-6 bg-black/30 rounded-xl">
+                                    <h4 class="font-bold mb-2">Pour qui ?</h4>
+                                    <p class="text-sm text-gray-400">Startups, freelances, petites entreprises qui démarrent et ont besoin d'une identité professionnelle rapidement.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-12">
+                            <a href="#" onclick="showPageWithTransition('quote')" class="btn-premium px-8 py-4 text-lg mr-4">Choisir ce pack</a>
+                            <a href="#" onclick="showPageWithTransition('packs')" class="border-2 border-white/30 hover:bg-white/10 transition-all px-8 py-4 rounded-lg font-bold">Voir tous les packs</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pack Croissance -->
+        <section id="pack-croissance" class="page-section py-20 bg-darker-bg">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="pack-detail-container">
+                    <div class="pack-header text-center">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-2">Pack Croissance</h2>
+                        <div class="text-4xl md:text-5xl font-bold mb-4">45.000 FCFA</div>
+                        <p class="text-base md:text-lg opacity-90">Pour les entreprises en expansion qui veulent consolider leur présence digitale</p>
+                    </div>
+                    
+                    <div class="p-6 md:p-12">
+                        <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-6 text-primary-yellow">Ce pack comprend :</h3>
+                                <div class="space-y-4">
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-brush text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Identité Visuelle Complète</h4>
+                                            <p class="text-sm text-gray-400">Logo + palette de couleurs + typographies</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-globe text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Site Landing Page</h4>
+                                            <p class="text-sm text-gray-400">5 sections responsive avec formulaire de contact</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-newspaper text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">3 Flyers Professionnels</h4>
+                                            <p class="text-sm text-gray-400">Design print et digital optimisé</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-book-open text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Guide de Marque Digital</h4>
+                                            <p class="text-sm text-gray-400">PDF avec toutes les règles d'utilisation</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-6 text-primary-yellow">Avantages exclusifs :</h3>
+                                <ul class="space-y-4">
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-rocket text-primary-yellow mt-1"></i>
+                                        <span>Délai de livraison : 10-15 jours ouvrés</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-calendar-alt text-primary-yellow mt-1"></i>
+                                        <span>2 réunions de suivi stratégique</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-graduation-cap text-primary-yellow mt-1"></i>
+                                        <span>Formation à l'utilisation du site</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-tools text-primary-yellow mt-1"></i>
+                                        <span>Support technique 1 mois</span>
+                                    </li>
+                                </ul>
+                                
+                                <div class="mt-8 p-6 bg-black/30 rounded-xl">
+                                    <h4 class="font-bold mb-2">Pour qui ?</h4>
+                                    <p class="text-sm text-gray-400">PME en croissance, entrepreneurs établis, entreprises qui veulent une présence digitale complète et professionnelle.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-12">
+                            <a href="#" onclick="showPageWithTransition('quote')" class="btn-premium px-8 py-4 text-lg mr-4">Choisir ce pack</a>
+                            <a href="#" onclick="showPageWithTransition('packs')" class="border-2 border-white/30 hover:bg-white/10 transition-all px-8 py-4 rounded-lg font-bold">Voir tous les packs</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pack Premium -->
+        <section id="pack-premium" class="page-section py-20">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="pack-detail-container">
+                    <div class="pack-header text-center">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-2">Pack Premium Web</h2>
+                        <div class="text-4xl md:text-5xl font-bold mb-4">75.000 FCFA</div>
+                        <p class="text-base md:text-lg opacity-90">La solution tout-en-un pour une présence web d'excellence</p>
+                    </div>
+                    
+                    <div class="p-6 md:p-12">
+                        <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-6 text-primary-yellow">Fonctionnalités incluses :</h3>
+                                <div class="space-y-4">
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-sitemap text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Site Multi-pages</h4>
+                                            <p class="text-sm text-gray-400">8-10 pages avec architecture personnalisée</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-search text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Optimisation SEO Complète</h4>
+                                            <p class="text-sm text-gray-400">Recherche de mots-clés + optimisation on-page</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-credit-card text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Intégration Paiement</h4>
+                                            <p class="text-sm text-gray-400">Stripe, PayPal ou solution locale sécurisée</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-server text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Hébergement Premium</h4>
+                                            <p class="text-sm text-gray-400">1 an d'hébergement haute performance</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-6 text-primary-yellow">Services Premium :</h3>
+                                <ul class="space-y-4">
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-calendar-check text-primary-yellow mt-1"></i>
+                                        <span>Délai : 3-4 semaines avec planning détaillé</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-users text-primary-yellow mt-1"></i>
+                                        <span>Design UX/UI personnalisé</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-chart-bar text-primary-yellow mt-1"></i>
+                                        <span>Intégration analytics et tracking</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-shield-alt text-primary-yellow mt-1"></i>
+                                        <span>Backup régulier et sécurité SSL</span>
+                                    </li>
+                                </ul>
+                                
+                                <div class="mt-8 p-6 bg-black/30 rounded-xl">
+                                    <h4 class="font-bold mb-2">Pour qui ?</h4>
+                                    <p class="text-sm text-gray-400">Entreprises établies, professionnels libéraux, associations qui recherchent une solution web complète et haut de gamme.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-12">
+                            <a href="#" onclick="showPageWithTransition('quote')" class="btn-premium px-8 py-4 text-lg mr-4">Choisir ce pack</a>
+                            <a href="#" onclick="showPageWithTransition('packs')" class="border-2 border-white/30 hover:bg-white/10 transition-all px-8 py-4 rounded-lg font-bold">Voir tous les packs</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pack E-commerce -->
+        <section id="pack-ecommerce" class="page-section py-20 bg-darker-bg">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="pack-detail-container">
+                    <div class="pack-header text-center">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-2">Pack E-commerce</h2>
+                        <div class="text-4xl md:text-5xl font-bold mb-4">95.000 FCFA</div>
+                        <p class="text-base md:text-lg opacity-90">Votre boutique en ligne clé en main pour vendre partout</p>
+                    </div>
+                    
+                    <div class="p-6 md:p-12">
+                        <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-6 text-primary-yellow">Fonctionnalités e-commerce :</h3>
+                                <div class="space-y-4">
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-store text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Boutique Complète</h4>
+                                            <p class="text-sm text-gray-400">Shopify ou WooCommerce avec design sur mesure</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-boxes text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Gestion de Stocks</h4>
+                                            <p class="text-sm text-gray-400">Système automatisé avec alertes</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-video text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Vidéos Produits</h4>
+                                            <p class="text-sm text-gray-400">2 vidéos promotionnelles professionnelles</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-envelope text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Email Marketing</h4>
+                                            <p class="text-sm text-gray-400">Automation d'emails transactionnels</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-6 text-primary-yellow">Services spécialisés :</h3>
+                                <ul class="space-y-4">
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-truck text-primary-yellow mt-1"></i>
+                                        <span>Intégration transporteurs locaux</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-lock text-primary-yellow mt-1"></i>
+                                        <span>Certificat SSL et sécurité avancée</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-mobile-alt text-primary-yellow mt-1"></i>
+                                        <span>Application mobile responsive</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-headset text-primary-yellow mt-1"></i>
+                                        <span>Support technique 6 mois</span>
+                                    </li>
+                                </ul>
+                                
+                                <div class="mt-8 p-6 bg-black/30 rounded-xl">
+                                    <h4 class="font-bold mb-2">Pour qui ?</h4>
+                                    <p class="text-sm text-gray-400">Commerçants, marques de produits, artisans qui veulent vendre en ligne avec une boutique professionnelle et optimisée.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-12">
+                            <a href="#" onclick="showPageWithTransition('quote')" class="btn-premium px-8 py-4 text-lg mr-4">Choisir ce pack</a>
+                            <a href="#" onclick="showPageWithTransition('packs')" class="border-2 border-white/30 hover:bg-white/10 transition-all px-8 py-4 rounded-lg font-bold">Voir tous les packs</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pack Elite 360 -->
+        <section id="pack-elite" class="page-section py-20">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="pack-detail-container">
+                    <div class="pack-header text-center">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-2">Pack Elite 360</h2>
+                        <div class="text-4xl md:text-5xl font-bold mb-4">150.000 FCFA</div>
+                        <p class="text-base md:text-lg opacity-90">La solution ultime pour une transformation digitale complète</p>
+                    </div>
+                    
+                    <div class="p-6 md:p-12">
+                        <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-6 text-primary-yellow">Package complet :</h3>
+                                <div class="space-y-4">
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-crown text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Branding Luxe</h4>
+                                            <p class="text-sm text-gray-400">Identité visuelle premium avec storytelling</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-tachometer-alt text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Site Web Elite</h4>
+                                            <p class="text-sm text-gray-400">Haute performance avec animations avancées</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-film text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Pack Vidéos Ads</h4>
+                                            <p class="text-sm text-gray-400">3 vidéos publicitaires professionnelles</p>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item">
+                                        <i class="fa-solid fa-bullhorn text-primary-yellow text-xl"></i>
+                                        <div>
+                                            <h4 class="font-bold">Stratégie Publicitaire</h4>
+                                            <p class="text-sm text-gray-400">1 mois de campagnes optimisées</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-6 text-primary-yellow">Services VIP :</h3>
+                                <ul class="space-y-4">
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-user-tie text-primary-yellow mt-1"></i>
+                                        <span>Chef de projet dédié</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-calendar text-primary-yellow mt-1"></i>
+                                        <span>Réunions stratégiques hebdomadaires</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-clock text-primary-yellow mt-1"></i>
+                                        <span>Support prioritaire 24/7</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i class="fa-solid fa-chart-line text-primary-yellow mt-1"></i>
+                                        <span>Audit de performance trimestriel</span>
+                                    </li>
+                                </ul>
+                                
+                                <div class="mt-8 p-6 bg-black/30 rounded-xl">
+                                    <h4 class="font-bold mb-2">Pour qui ?</h4>
+                                    <p class="text-sm text-gray-400">Grandes entreprises, institutions, marques de luxe qui recherchent une solution digitale complète avec accompagnement stratégique personnalisé.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-12">
+                            <a href="#" onclick="showPageWithTransition('quote')" class="btn-premium px-8 py-4 text-lg mr-4">Choisir ce pack</a>
+                            <a href="#" onclick="showPageWithTransition('packs')" class="border-2 border-white/30 hover:bg-white/10 transition-all px-8 py-4 rounded-lg font-bold">Voir tous les packs</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS PAGE -->
+        <section id="testimonials" class="page-section py-20 bg-darker-bg">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-12 md:mb-16">
+                    <h2 class="text-primary-yellow font-bold uppercase tracking-widest mb-2">Paroles de Clients</h2>
+                    <h3 class="text-3xl md:text-5xl font-luxury">La satisfaction au cœur <br> de BAROS DIGITAL</h3>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="glass p-8 rounded-2xl">
+                        <div class="flex text-primary-yellow mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="text-gray-300 italic mb-6">"BAROS a su capturer l'essence de mon projet dès le premier rendez-vous. Le résultat dépasse toutes mes attentes."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gray-600 rounded-full"></div>
+                            <div>
+                                <h6 class="font-bold text-sm">Jean Dupont</h6>
+                                <p class="text-xs text-primary-yellow">CEO, TechFrontier</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="glass p-8 rounded-2xl border-primary-yellow/30 border">
+                        <div class="flex text-primary-yellow mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="text-gray-300 italic mb-6">"Mon site web est magnifique. On sent vraiment que les formes et les couleurs ont été choisies avec soin."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gray-600 rounded-full"></div>
+                            <div>
+                                <h6 class="font-bold text-sm">Sarah Meunier</h6>
+                                <p class="text-xs text-primary-yellow">Fondatrice, LuxMode</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 3 -->
+                    <div class="glass p-8 rounded-2xl">
+                        <div class="flex text-primary-yellow mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="text-gray-300 italic mb-6">"Une équipe à l'écoute et très créative. Ils ont donné une toute nouvelle dimension à notre image de marque."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gray-600 rounded-full"></div>
+                            <div>
+                                <h6 class="font-bold text-sm">Marc Antoine</h6>
+                                <p class="text-xs text-primary-yellow">Directeur Marketing, BTP-Pro</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUOTE PAGE -->
+        <section id="quote" class="page-section py-20">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="text-center mb-8 md:mb-12">
+                    <h2 class="text-primary-yellow font-bold uppercase tracking-widest mb-2">Demander un Devis</h2>
+                    <h3 class="text-3xl md:text-4xl font-luxury">Donnez vie à vos idées</h3>
+                    <p class="mt-4 text-gray-400">Remplissez le formulaire ci-dessous et BAROS DIGITAL vous recontactera sous 24h.</p>
+                </div>
+                
+                <div class="glass rounded-3xl overflow-hidden shadow-2xl p-2 md:p-4">
+                    <!-- Google Form Embed -->
+                    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSf39HEuZY7SW_0G6CkMFKe8gfuCxQ-r6smKNmDAcund2fqfmQ/viewform?embedded=true" width="100%" height="800" frameborder="0" marginheight="0" marginwidth="0">Chargement…</iframe>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 md:py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-8 md:gap-12">
+            <div>
+                <a href="#" onclick="showPageWithTransition('home')" class="text-2xl md:text-3xl font-bold font-luxury text-primary-yellow mb-2 block tracking-tight hover:scale-105 transition-transform inline-block">BAROS DIGITAL</a>
+                <p class="text-xs text-primary-yellow/70 mb-6 italic">Là où vos idées prennent formes et couleurs</p>
+                <p class="text-gray-500 text-sm leading-relaxed">
+                    Agence créative spécialisée dans la transformation digitale et l'identité de marque premium.
+                </p>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6 text-primary-yellow flex items-center text-sm md:text-base">
+                    <i class="fa-solid fa-compass mr-2"></i> Navigation
+                </h5>
+                <ul class="text-gray-400 text-sm space-y-3">
+                    <li><a href="#" onclick="showPageWithTransition('home')" class="hover:text-primary-yellow transition-all hover:translate-x-2 inline-block">Accueil</a></li>
+                    <li><a href="#" onclick="showPageWithTransition('services')" class="hover:text-primary-yellow transition-all hover:translate-x-2 inline-block">Expertises</a></li>
+                    <li><a href="#" onclick="showPageWithTransition('packs')" class="hover:text-primary-yellow transition-all hover:translate-x-2 inline-block">Offres & Packs</a></li>
+                    <li><a href="#" onclick="showPageWithTransition('quote')" class="hover:text-primary-yellow transition-all hover:translate-x-2 inline-block">Demander un Devis</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6 text-primary-yellow flex items-center text-sm md:text-base">
+                    <i class="fa-solid fa-address-card mr-2"></i> Contact
+                </h5>
+                <ul class="text-gray-400 text-sm space-y-3">
+                    <li class="flex items-center hover:text-primary-yellow transition-all cursor-pointer" onclick="copyToClipboard('Abidjan, Côte d\'Ivoire')">
+                        <i class="fa-solid fa-location-dot text-primary-yellow mr-2"></i> Natitingou, Bénin
+                    </li>
+                    <li class="flex items-center hover:text-primary-yellow transition-all cursor-pointer" onclick="copyToClipboard('0147255757')">
+                        <i class="fa-solid fa-phone text-primary-yellow mr-2"></i> +225 01 47 25 57 57
+                    </li>
+                    <li class="flex items-center hover:text-primary-yellow transition-all cursor-pointer" onclick="copyToClipboard('0153094198')">
+                        <i class="fa-solid fa-phone text-primary-yellow mr-2"></i> +225 01 53 09 41 98
+                    </li>
+                    <li class="flex items-center hover:text-primary-yellow transition-all cursor-pointer" onclick="copyToClipboard('arseneoroubouyagui@gmail.com')">
+                        <i class="fa-solid fa-envelope text-primary-yellow mr-2"></i> barosdigit@gmail.com
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6 text-primary-yellow flex items-center text-sm md:text-base">
+                    <i class="fa-solid fa-users mr-2"></i> Suivez-nous
+                </h5>
+                <div class="flex gap-4">
+                    <a href="https://facebook.com/baros.digital" target="_blank" class="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-primary-yellow hover:text-black hover:scale-110 transition-all hover:-translate-y-1">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://instagram.com/baros.digit" target="_blank" class="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-primary-yellow hover:text-black hover:scale-110 transition-all hover:-translate-y-1">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/0147255757" target="_blank" class="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-primary-yellow hover:text-black hover:scale-110 transition-all hover:-translate-y-1">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 mt-12 md:mt-16 pt-8 border-t border-white/5 text-center text-xs text-gray-600">
+            &copy; 2026 BAROS DIGITAL. Tous droits réservés. L'excellence créative à votre portée.
+        </div>
+    </footer>
+
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialiser AOS
+        AOS.init({
+            duration: 1000,
+            once: false,
+            mirror: true
+        });
+
+        // Cursor effect (Desktop only)
+        const cursor = document.getElementById('cursorEffect');
+        if (window.matchMedia("(pointer: fine)").matches) {
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+
+            document.addEventListener('mousedown', () => {
+                cursor.classList.add('active');
+            });
+
+            document.addEventListener('mouseup', () => {
+                cursor.classList.remove('active');
+            });
+
+            const interactiveElements = document.querySelectorAll('a, button, .service-card, .pack-card, .benefit-item');
+            interactiveElements.forEach(element => {
+                element.addEventListener('mouseenter', () => {
+                    cursor.classList.add('active');
+                });
+                element.addEventListener('mouseleave', () => {
+                    cursor.classList.remove('active');
+                });
+            });
+        }
+
+        // Page transition system
+        let isTransitioning = false;
+        
+        function showPageWithTransition(pageId) {
+            if (isTransitioning) return;
+            isTransitioning = true;
+            
+            const notification = document.getElementById('notification');
+            
+            // Changer de page
+            showPage(pageId);
+            
+            // Afficher la notification
+            notification.classList.add('active');
+            setTimeout(() => {
+                notification.classList.remove('active');
+            }, 3000);
+            
+            // Réinitialiser la transition
+            setTimeout(() => {
+                isTransitioning = false;
+            }, 500);
+        }
+
+        // Simple SPA Navigation logic
+        function showPage(pageId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            const targetSection = document.getElementById(pageId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+
+                // Update URL hash
+                history.pushState(null, null, `#${pageId}`);
+                
+                // Close mobile menu if open
+                closeMobileMenu();
+                
+                // Réinitialiser AOS pour les nouvelles sections
+                setTimeout(() => {
+                    AOS.refresh();
+                }, 100);
+            }
+        }
+
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            if (mobileMenu.classList.contains('active')) {
+                mobileMenuIcon.className = 'fa-solid fa-times';
+            } else {
+                mobileMenuIcon.className = 'fa-solid fa-bars';
+            }
+        });
+        
+        function closeMobileMenu() {
+            if (mobileMenu.classList.contains('active')) {
+                mobileMenu.classList.remove('active');
+                if(mobileMenuIcon) mobileMenuIcon.className = 'fa-solid fa-bars';
+            }
+        }
+        
+        function toggleMobileDropdown(id) {
+            const dropdown = document.getElementById(id);
+            dropdown.classList.toggle('hidden');
+            
+            // Find the chevron icon within the clicked parent
+            const parent = dropdown.previousElementSibling;
+            const button = parent.querySelector('button i');
+            if (button) {
+                button.className = dropdown.classList.contains('hidden') ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-up';
+            }
+        }
+
+        // Close mobile menu when clicking outside (on the dark background)
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target === mobileMenu) {
+                closeMobileMenu();
+            }
+        });
+
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('active');
+            } else {
+                backToTop.classList.remove('active');
+            }
+        });
+        
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Copy to clipboard function
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const notification = document.getElementById('notification');
+                notification.querySelector('div:first-child').textContent = 'Copié !';
+                notification.querySelector('div:last-child').textContent = text;
+                notification.classList.add('active');
+                
+                setTimeout(() => {
+                    notification.classList.remove('active');
+                    // Reset default text
+                    setTimeout(() => {
+                         notification.querySelector('div:first-child').textContent = 'Navigation réussie !';
+                         notification.querySelector('div:last-child').textContent = 'Vous avez changé de section';
+                    }, 500);
+                }, 2000);
+            });
+        }
+
+        // Initialize based on hash
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (hash) {
+                showPage(hash);
+            }
+            
+            // Initialiser AOS après chargement
+            setTimeout(() => {
+                AOS.refresh();
+            }, 500);
+        });
+
+        // Sticky Navbar background change on scroll
+        window.onscroll = function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('bg-black/95', 'backdrop-blur-md');
+                header.classList.remove('py-4');
+                header.classList.add('py-2');
+            } else {
+                header.classList.remove('py-2');
+                header.classList.add('py-4');
+            }
+        };
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeMobileMenu();
+            }
+        });
+    </script>
+</body>
+</html>
